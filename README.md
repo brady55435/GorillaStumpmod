@@ -1,4 +1,6 @@
-# StumpMirror (GorillaStumpmod)
+<img width="1919" height="1079" alt="Screenshot 2026-12-30 171814" src="https://github.com/user-attachments/assets/f957fdcd-686e-41c2-9096-9c4a1f6c0091" />
+
+**GorillaStumpmod**
 
 Restores the classic OG Gorilla Tag mirror 
 

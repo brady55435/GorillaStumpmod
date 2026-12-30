@@ -5,7 +5,7 @@ using System.Reflection;
 using BepInEx;
 using UnityEngine;
 
-namespace StumpMirror
+namespace StumpMirror // idk what to call this
 {
     [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.0")]
     public class Plugin : BaseUnityPlugin
@@ -35,7 +35,7 @@ namespace StumpMirror
                 AssetBundle bundle = AssetBundle.LoadFromMemory(bundleBytes);
                 if (bundle == null)
                 {
-                    Logger.LogError("Failed to load embedded stump_mirror AssetBundle.");
+                    Logger.LogError("Failed to load embedded stump_mirror AssetBundle."); //I'm stupid if dis happens lol
                     return;
                 }
 
@@ -74,7 +74,7 @@ namespace StumpMirror
                             Material? mat = mats[i];
                             string matName = mat != null ? mat.name : "<none>";
                             string shaderName = mat != null && mat.shader != null ? mat.shader.name : "<none>";
-                            Logger.LogInfo($"Renderer '{renderer.name}'[{i}] material='{matName}' shader='{shaderName}'");
+                            Logger.LogInfo($"Renderer '{renderer.name}'[{i}] material='{matName}' shader='{shaderName}'"); //applys .mat to mirror outting
                         }
                     }
 
@@ -83,14 +83,14 @@ namespace StumpMirror
                     if (glassRenderer != null && materialIndex >= 0)
                     {
                         AttachMirrorCamera(glassRenderer, materialIndex, _mirrorRoot.transform);
-                        Logger.LogInfo($"Attached MirrorCamera to glass renderer '{glassRenderer.name}'[{materialIndex}].");
+                        Logger.LogInfo($"Attached MirrorCamera to glass renderer '{glassRenderer.name}'[{materialIndex}]."); 
                     }
                     else
                     {
-                        Logger.LogWarning("Could not identify glass MeshRenderer on OldStumpMirror.");
+                        Logger.LogWarning("Could not identify glass MeshRenderer on OldStumpMirror."); //prob wont happen
                     }
 
-                    Logger.LogInfo($"Spawned OldStumpMirror at {_mirrorRoot.transform.position}");
+                    Logger.LogInfo($"Spawned OldStumpMirror at {_mirrorRoot.transform.position}"); 
                 }
                 finally
                 {
@@ -99,7 +99,7 @@ namespace StumpMirror
             }
             catch (Exception ex)
             {
-                Logger.LogError($"Failed to spawn OldStumpMirror: {ex}");
+                Logger.LogError($"Failed to spawn OldStumpMirror: {ex}"); // logs for myself
             }
         }
 
@@ -146,7 +146,7 @@ namespace StumpMirror
             return (null, -1);
         }
 
-        private void AttachMirrorCamera(MeshRenderer glassRenderer, int materialIndex, Transform root)
+        private void AttachMirrorCamera(MeshRenderer glassRenderer, int materialIndex, Transform root) // should work.. I think?
         {
             _mirrorRt = new RenderTexture(512, 1024, 16, RenderTextureFormat.ARGB32)
             {
@@ -200,7 +200,7 @@ namespace StumpMirror
             camObj.transform.position = glassRenderer.bounds.center + lookDir * 0.05f;
             camObj.transform.rotation = Quaternion.LookRotation(lookDir, Vector3.up);
 
-            Camera mirrorCam = camObj.AddComponent<Camera>();
+            Camera mirrorCam = camObj.AddComponent<Camera>(); // I love unity expolorer!!
             mirrorCam.targetTexture = _mirrorRt;
             mirrorCam.fieldOfView = 100f;
             mirrorCam.aspect = 0.7f;

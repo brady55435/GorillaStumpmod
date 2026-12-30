@@ -1,6 +1,6 @@
 # StumpMirror (GorillaStumpmod)
 
-Restores the classic OG Gorilla Tag mirror in Stump with a live reflection camera and solid colliders.
+Restores the classic OG Gorilla Tag mirror 
 
 ## Features
 

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace StumpMirror // idk what to call this
 {
-    [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.0")]
+    [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.1")]
     public class Plugin : BaseUnityPlugin
     {
         private const string BundleResourceName = "StumpMirror.Assets.stump_mirror";
@@ -57,17 +57,12 @@ namespace StumpMirror // idk what to call this
 
                     foreach (Collider col in _mirrorRoot.GetComponentsInChildren<Collider>(true))
                     {
-                        col.enabled = true;
+                        Destroy(col);
                     }
 
                     MeshRenderer[] renderers = _mirrorRoot.GetComponentsInChildren<MeshRenderer>(true);
                     foreach (MeshRenderer renderer in renderers)
                     {
-                        if (renderer.gameObject.GetComponent<Collider>() == null)
-                        {
-                            renderer.gameObject.AddComponent<BoxCollider>();
-                        }
-
                         Material[] mats = renderer.sharedMaterials;
                         for (int i = 0; i < mats.Length; i++)
                         {

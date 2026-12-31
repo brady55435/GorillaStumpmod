@@ -4,7 +4,7 @@
 
 Restores the classic OG Gorilla Tag mirror in Stump 
 
-## Features
+
 
 
 ## Installation

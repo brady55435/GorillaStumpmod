@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace StumpMirror // idk what to call this
 {
-    [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.2")]
+    [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.3")]
     public class Plugin : BaseUnityPlugin
     {
         private const string BundleResourceName = "StumpMirror.Assets.stump_mirror";
@@ -197,6 +197,8 @@ namespace StumpMirror // idk what to call this
 
             Camera mirrorCam = camObj.AddComponent<Camera>(); // I love unity expolorer!!
             mirrorCam.targetTexture = _mirrorRt;
+            mirrorCam.stereoTargetEye = StereoTargetEyeMask.None;
+            mirrorCam.depth = -10f;
             mirrorCam.fieldOfView = 105f;
             mirrorCam.aspect = 0.85f;
             mirrorCam.nearClipPlane = 0.05f;

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace StumpMirror // idk what to call this
 {
-    [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.4")]
+    [BepInPlugin("com.brady.stumpmirror", "StumpMirror", "1.0.5")]
     public class Plugin : BaseUnityPlugin
     {
         private const string BundleResourceName = "StumpMirror.Assets.stump_mirror";
@@ -218,7 +218,7 @@ namespace StumpMirror // idk what to call this
 
             mirrorCam.cullingMask = mask;
             ConfigureUrpCameraData(mirrorCam);
-            mirrorCam.enabled = false;
+            mirrorCam.enabled = true;
             camObj.AddComponent<MirrorRenderDriver>().Initialize(mirrorCam, glassRenderer.transform);
         }
 
@@ -265,12 +265,11 @@ namespace StumpMirror // idk what to call this
                 if (_cam == null || _mirrorTransform == null || Time.unscaledTime < _nextRenderTime)
                     return;
 
+                _nextRenderTime = Time.unscaledTime + 0.25f;
                 Camera? mainCam = Camera.main;
-                if (mainCam != null && Vector3.SqrMagnitude(mainCam.transform.position - _mirrorTransform.position) > 256f)
-                    return;
-
-                _nextRenderTime = Time.unscaledTime + (1f / 45f);
-                _cam.Render();
+                bool nearMirror = mainCam == null || Vector3.SqrMagnitude(mainCam.transform.position - _mirrorTransform.position) <= 256f;
+                if (_cam.enabled != nearMirror)
+                    _cam.enabled = nearMirror;
             }
         }
 
